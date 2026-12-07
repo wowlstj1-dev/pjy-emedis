@@ -1,0 +1,24 @@
+name: Weekly data pipeline
+
+on:
+  schedule:
+    - cron: "15 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate project modules
+        run: python -m compileall -q app.py src
+      - name: Pipeline status
+        run: echo "Provider-specific collectors are not enabled until API credentials and official endpoint parameters are configured."
